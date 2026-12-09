@@ -1,0 +1,19 @@
+# Local sandbox launcher (machine-specific, not part of the lessons)
+/bin/
+/claude.sh
+
+# macOS
+.DS_Store
+
+# Local environment files: may hold credentials
+.env
+.env.*
+!.env.example
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Go build output
+*.exe
+*.test
+*.out
