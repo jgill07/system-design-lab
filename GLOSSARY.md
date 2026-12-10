@@ -44,6 +44,14 @@ Alphabetical order. Each entry has three lines:
 - **Picture:** the minutes between your order and the pizza at your door.
 - **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
 
+### metric
+
+- **What it is:** a number about the system that we record again and again
+  over time, for example the total count of requests or of errors.
+- **Picture:** the odometer of a car: it only counts up, and you compare
+  two readings to know the distance.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
 ### nines
 
 - **What it is:** a short way to say an availability target by counting the
