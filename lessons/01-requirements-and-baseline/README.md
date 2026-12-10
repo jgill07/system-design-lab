@@ -142,7 +142,43 @@ How it was run:
 
 ## How it fails
 
-_To do._
+The API depends on Postgres. We stopped each one on purpose.
+
+```
+Postgres stopped:   client ──► API ──✗──► Postgres      the client gets 500
+API stopped:        client ──✗──► API                   the client gets nothing
+```
+
+| | Postgres stopped | API stopped |
+|---|---|---|
+| The client gets | `500`, `{"error":"internal error"}` | No answer: `curl` fails to connect |
+| Our request log | `status: 500` and an `ERROR` line with the reason | Nothing |
+| `/healthz` | `503` | No answer |
+| How to detect it | Count the `5xx` in the log; call `/healthz` | Only from outside the API |
+| Recovery | By itself: the pool opens a new connection | By itself after a restart |
+
+What I measured (same machine and setup as in "Measurements"):
+
+| What | My prediction or estimate | Measured |
+|---|---|---|
+| Redirect with Postgres stopped | `500` | `500` after 61 ms (a good redirect takes 0.9 ms) |
+| Recovery when Postgres comes back, with no API restart | It works again by itself | `302`; the first redirect took 12 ms, because it opened a new connection |
+| Redirect with the API stopped | No connection, and nothing in the log | No connection, and nothing in the log |
+| Downtime of one API restart | 1 to 2 s | About 0.2 s (1 failed request of 60, one request every 0.1 s) |
+
+What it means for my SLO of 99% (432 minutes of downtime per month):
+
+```
+432 min × 60 = 25,920 s of budget
+25,920 s ÷ 0.2 s = 129,600 restarts per month (one every 20 seconds)
+```
+
+- Restarts are not the danger for my SLO: the container restarts very fast.
+- The danger is a failure that nobody notices, for example the machine
+  dies and we have only one.
+- A system cannot report its own death. When the API is down it counts no
+  requests, so an availability number counted by the API still says 100%.
+  Something outside must watch it.
 
 ## My decision
 

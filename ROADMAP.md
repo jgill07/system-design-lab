@@ -12,10 +12,10 @@ and measure                                       scale                        d
 ## Resume point
 
 - **Lesson:** 01 · Requirements and baseline
-- **Session:** 3 (not started). Sessions 1 and 2 are done.
-- **Next step:** session 3, failures: break the system on purpose (stop
-  Postgres, stop the API) and see how each failure looks against my
-  availability SLO of 99%
+- **Session:** 4 (not started). Sessions 1, 2 and 3 are done.
+- **Next step:** session 4, design: one design question about the
+  baseline, and I write the "My decision" section (four lines). Then the
+  lesson can be closed
 
 ## How to read the tables
 
@@ -128,3 +128,4 @@ later.
 |---|---|---|
 | 2026-12-10 | 01 | Session 1: functional requirements and the SLOs for create and redirect are written |
 | 2026-12-10 | 01 | Session 2: the baseline runs (Go API + Postgres). Redirect 0.9 ms and create about 2 ms inside the server |
+| 2026-12-10 | 01 | Session 3: stopped Postgres and the API. A restart costs 0.2 s; the real danger is a failure nobody notices |

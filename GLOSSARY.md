@@ -24,10 +24,26 @@ Alphabetical order. Each entry has three lines:
 - **Picture:** a shop that is open when you arrive.
 - **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
 
+### dependency
+
+- **What it is:** another system that our system needs to do its work. If
+  the dependency fails, our system fails too, or works worse.
+- **Picture:** a restaurant depends on its kitchen: the waiter is there,
+  but there is no food.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
 ### durability
 
 - **What it is:** data that the system saved is not lost later.
 - **Picture:** a bank that still has your money next year.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### error budget
+
+- **What it is:** the amount of failure that an SLO allows. With 99%
+  availability, the budget is 1%: 432 minutes of downtime per month.
+- **Picture:** pocket money for the month: you can spend it on small things
+  or lose it all in one bad day.
 - **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
 
 ### functional requirement
