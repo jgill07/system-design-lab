@@ -1,20 +1,20 @@
 # Glossary
 
-Términos en inglés, definiciones en español. Cada término entra aquí en el
-momento en que aparece en una lección.
+Terms and definitions in simple English. Each term goes here at the moment
+it appears in a lesson.
 
-## Formato de una entrada
+## Entry format
 
-Orden alfabético. Cada entrada tiene tres líneas:
+Alphabetical order. Each entry has three lines:
 
 ```
-### term in English
+### term
 
-- **Qué es:** la definición, en una o dos frases.
-- **Imagen:** un ejemplo cotidiano para recordarlo.
-- **Lección:** enlace a la lección donde lo usamos.
+- **What it is:** the definition, in one or two sentences.
+- **Picture:** an everyday example to remember it.
+- **Lesson:** link to the lesson where we use it.
 ```
 
-## Términos
+## Terms
 
-Todavía no hay términos. El primero entra en la lección 01.
+There are no terms yet. The first one arrives in lesson 01.

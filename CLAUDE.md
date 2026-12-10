@@ -23,10 +23,10 @@ labs. I reason, estimate, measure and decide.
 
 ## Start and end of each session
 
-- **At the start:** read `ROADMAP.md` (section "Punto de reanudación") and
+- **At the start:** read `ROADMAP.md` (section "Resume point") and
   the README of the current lesson. Tell me in two lines where we stopped
   and what we do today.
-- **At the end:** update the "Punto de reanudación" in `ROADMAP.md`
+- **At the end:** update the "Resume point" in `ROADMAP.md`
   (lesson, session and next step).
 
 ## The system that grows
