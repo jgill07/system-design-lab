@@ -12,8 +12,9 @@ and measure                                       scale                        d
 ## Resume point
 
 - **Lesson:** 01 · Requirements and baseline
-- **Session:** 1 (not started)
-- **Next step:** start lesson 01
+- **Session:** 2 (not started). Session 1 is done.
+- **Next step:** session 2, the lab: build and start the minimal version
+  (API + Postgres), with create and redirect
 
 ## How to read the tables
 
@@ -29,7 +30,7 @@ starts.
 
 | # | Lesson | Concepts | Lab | Where | Status |
 |---|---|---|---|---|---|
-| 01 | Requirements and baseline | Functional and non-functional requirements, SLI/SLO/SLA | Write the requirements of the shortener; start the minimal version (API + Postgres) | S | ⬜ |
+| 01 | [Requirements and baseline](lessons/01-requirements-and-baseline/README.md) | Functional and non-functional requirements, SLI/SLO/SLA | Write the requirements of the shortener; start the minimal version (API + Postgres) | S | 🟡 |
 | 02 | Latency and percentiles | Latency, throughput, p50/p95/p99, saturation | First test with k6: average against p99, and the point where it saturates | S | ⬜ |
 | 03 | Back-of-the-envelope | QPS, storage, bandwidth, latency numbers | Estimate the size of 100M URLs; load 1M and measure | S | ⬜ |
 
@@ -124,4 +125,4 @@ later.
 
 | Date | Lesson | Note |
 |---|---|---|
-| | | |
+| 2026-12-10 | 01 | Session 1: functional requirements and the SLOs for create and redirect are written |

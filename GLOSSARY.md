@@ -17,4 +17,64 @@ Alphabetical order. Each entry has three lines:
 
 ## Terms
 
-There are no terms yet. The first one arrives in lesson 01.
+### availability
+
+- **What it is:** the part of the requests that the system answers
+  correctly. Example: 999 good answers out of 1,000 requests = 99.9%.
+- **Picture:** a shop that is open when you arrive.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### durability
+
+- **What it is:** data that the system saved is not lost later.
+- **Picture:** a bank that still has your money next year.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### functional requirement
+
+- **What it is:** something the system must do. A feature or an action,
+  written as "A user can ...". A test can answer yes or no.
+- **Picture:** the menu of a restaurant: what you can order.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### latency
+
+- **What it is:** the time between the moment a request starts and the
+  moment its answer arrives.
+- **Picture:** the minutes between your order and the pizza at your door.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### nines
+
+- **What it is:** a short way to say an availability target by counting the
+  9s: 99% is "two nines", 99.9% is "three nines", 99.99% is "four nines".
+- **Picture:** each extra nine is a shop that closes ten times less often.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### non-functional requirement
+
+- **What it is:** how well the system must do its work: how fast, how
+  available, how durable. You measure it with a number.
+- **Picture:** the service of a restaurant: the food arrives in 15 minutes,
+  and it is open every day.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### SLA (Service Level Agreement)
+
+- **What it is:** a promise to the customer, with a consequence if we break
+  it (for example, money back).
+- **Picture:** "30 minutes, or the pizza is free".
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### SLI (Service Level Indicator)
+
+- **What it is:** a number that we measure to know how good the service is.
+- **Picture:** the clock that counts the minutes of each pizza delivery.
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### SLO (Service Level Objective)
+
+- **What it is:** the target for an SLI: a number and a limit. It is an
+  internal goal of the team, stricter than the SLA.
+- **Picture:** "95% of pizzas arrive in less than 30 minutes".
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
