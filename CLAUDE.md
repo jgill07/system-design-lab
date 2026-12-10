@@ -233,6 +233,12 @@ to the lesson where we use it. Nothing stays only in the chat.
 - **Local Docker** for everything (Postgres, Redis, Kafka...). No cost.
 - **Go** for the code. You write it and keep it simple. Do not explain it
   line by line unless I ask or the lesson needs it.
+- **Good practices in every lab.** Follow the official Go and PostgreSQL
+  documentation, and read it before you use a feature. Keep the code
+  readable. Use `encoding/json/v2`. A JSON list or object is never `null`:
+  it is `[]` or `{}`.
+- **Decisions before code.** Before you implement, list the technical
+  decisions in the chat so I can check them. Build only after I say "ok".
 - **k6** for the load tests.
 - **Cloud only if a concept cannot be reproduced locally.** Before you
   propose it, tell me what it costs per hour (price checked that day on the
