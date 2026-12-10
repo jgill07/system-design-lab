@@ -88,11 +88,57 @@ What a redirect is:
 
 ## What changed
 
-_To do._
+Before: nothing. After: the smallest system that meets the two functional
+requirements.
+
+```
+            ┌──────────────────────────┐          ┌────────────────────┐
+  client ─► │  Go API  (one container) │ ───────► │  Postgres 18       │
+            │  POST /links     → 201   │   pgx    │  table: links      │
+            │  GET  /{code}    → 302   │   pool   │  UNIQUE (code)     │
+            │  GET  /healthz   → 200   │          │                    │
+            └──────────────────────────┘          └────────────────────┘
+```
+
+Start it from this folder:
+
+```
+docker compose up -d --build --wait
+curl -i -X POST localhost:8080/links -d '{"url": "https://go.dev"}'
+curl -i localhost:8080/<code>
+```
+
+Everything runs on one machine. If the API or Postgres stops, the system
+stops.
 
 ## Measurements
 
-_To do._
+| What | My estimate | Measured | My SLO |
+|---|---|---|---|
+| One redirect, inside the server (`duration_ms` in the log) | None: I measured before I estimated | 0.921 ms | 95% under 500 ms |
+| The same redirect, seen by the client (`curl`, `time_total`) | — | 3.772 ms | — |
+| One create, inside the server (`duration_ms` in the log) | 1 to 1.5 ms | 1.736 to 2.009 ms | 95% under 300 ms |
+
+What the numbers showed:
+
+- The client waits about 4 times longer than our server works. The
+  difference is the TCP connection and Docker moving the data. Our SLI does
+  not count it.
+- A create (write) takes about 2 times longer than a redirect (read): a
+  write must be saved to disk before Postgres answers.
+- My create estimate was low, but in the right order of magnitude. I
+  thought the first create (2.2 ms) was slow because it opened the database
+  connection. It did not: the API opens the connection when it starts. The
+  2 ms is the normal cost of a write here.
+
+How it was run:
+
+- One request at a time with `curl`, no load. Three rows in the table.
+- macOS on Apple silicon (arm64). Docker Desktop 28.0.4 with 11 CPUs and
+  11.7 GiB of memory. API and Postgres 18.7 in two containers on the same
+  machine. A minikube container was also running.
+- These numbers show the mechanism, not production: there is no real
+  network, no load and almost no data. Lesson 02 measures under load.
 
 ## How it fails
 

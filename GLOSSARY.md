@@ -67,6 +67,14 @@ Alphabetical order. Each entry has three lines:
   and it is open every day.
 - **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
 
+### order of magnitude
+
+- **What it is:** the rough size of a number, counted in steps of ×10.
+  2 ms and 3 ms have the same order of magnitude; 2 ms and 200 ms do not.
+- **Picture:** "is the trip minutes, hours or days?", not "is it 3 hours or
+  3 hours and 10 minutes?".
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
 ### SLA (Service Level Agreement)
 
 - **What it is:** a promise to the customer, with a consequence if we break
@@ -85,4 +93,12 @@ Alphabetical order. Each entry has three lines:
 - **What it is:** the target for an SLI: a number and a limit. It is an
   internal goal of the team, stricter than the SLA.
 - **Picture:** "95% of pizzas arrive in less than 30 minutes".
+- **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### YAGNI (You Aren't Gonna Need It)
+
+- **What it is:** do not build something today for a problem you do not
+  have yet. Build it when the problem is real.
+- **Picture:** you do not buy a bus because you may have ten children one
+  day.
 - **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)

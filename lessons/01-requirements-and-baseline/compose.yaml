@@ -1,0 +1,57 @@
+# The shortener at lesson 01. Start it from this folder:
+#
+#   docker compose up -d --wait
+#
+# Stop it and keep the data:    docker compose down
+# Stop it and delete the data:  docker compose down --volumes
+
+name: shortener-01
+
+services:
+  api:
+    build: ./app
+    environment:
+      # "postgres" is the service name below. Inside the Compose network it
+      # works as a host name.
+      DATABASE_URL: postgres://shortener:shortener@postgres:5432/shortener
+      # The address that people use to reach the API. It is the first part
+      # of every short URL.
+      BASE_URL: http://localhost:8080
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        # Wait until the healthcheck passes, not only until the container
+        # starts. If not, the API starts first and cannot connect.
+        condition: service_healthy
+
+  postgres:
+    # The version is pinned so every run of this lesson uses the same
+    # database. 18 and not 19: version 19.0 was three weeks old when we
+    # wrote this.
+    image: postgres:18
+    environment:
+      # Local example credentials. Never use these outside this lab.
+      POSTGRES_USER: shortener
+      POSTGRES_PASSWORD: shortener
+      POSTGRES_DB: shortener
+    ports:
+      # Only this machine can connect (127.0.0.1), not the local network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # The data lives in a named volume, so it survives "down" and "up".
+      # From version 18 the image keeps its data under /var/lib/postgresql.
+      - postgres-data:/var/lib/postgresql
+      # Runs only when the data folder is empty. After a schema change:
+      # docker compose down --volumes
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      # "Container started" is not "database ready". pg_isready asks
+      # Postgres if it accepts connections.
+      test: ["CMD-SHELL", "pg_isready --username=shortener --dbname=shortener"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  postgres-data:
