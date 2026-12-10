@@ -1,5 +1,10 @@
 # 01 · Requirements and baseline
 
+Interactive page: open [`explore.html`](explore.html) in the browser. It has
+the whole lesson on one page, and three panels to move: availability in
+time, the two judgments of a request, and the error budget. It simulates;
+the real numbers are the ones below.
+
 ## Concept
 
 ### Functional and non-functional requirements
@@ -109,7 +114,8 @@ curl -i localhost:8080/<code>
 ```
 
 Everything runs on one machine. If the API or Postgres stops, the system
-stops.
+stops. Both containers have `restart: unless-stopped`, so Docker starts a
+crashed process again (see "My decision").
 
 ## Measurements
 
@@ -166,6 +172,9 @@ What I measured (same machine and setup as in "Measurements"):
 | Redirect with the API stopped | No connection, and nothing in the log | No connection, and nothing in the log |
 | Downtime of one API restart | 1 to 2 s | About 0.2 s (1 failed request of 60, one request every 0.1 s) |
 
+| A crash of the API (`scripts/crash-api.sh`), with no restart policy | It will not come back | It did not come back: `Exited (137)`, down until a person acts |
+| The same crash, with `restart: unless-stopped` | 0.5 s | About 0.2 to 0.3 s (2 failed requests of 60) |
+
 What it means for my SLO of 99% (432 minutes of downtime per month):
 
 ```
@@ -182,4 +191,26 @@ What it means for my SLO of 99% (432 minutes of downtime per month):
 
 ## My decision
 
-_To do. I write it._
+The question: the API process crashes at 3 a.m. What brings it back?
+
+| Option | Cost |
+|---|---|
+| a. Nothing: a person restarts it | Zero |
+| b. Restart policy (`restart: unless-stopped`) | One line in `compose.yaml` |
+| c. Outside monitor that alerts a person | Another system (lesson 10) |
+| d. Second copy behind a load balancer | Large (lesson 05) |
+
+Written by me:
+
+- **Decision:** I choose the restart policy option, because it's only one
+  line and adds a lot of benefits, like automating the restarts and making
+  my system up and running again.
+- **Why:** it's one line and it cuts the downtime from "until a person
+  notices", which could be hours, to 0.3 seconds, which is a huge impact.
+- **What I rejected:** the crash with no policy, because it means it's down
+  until a person acts, and that is dangerous and could bring my SLO down.
+  Another option would be a second copy behind a load balancer, but that's
+  for a future lesson, so I'm skipping that here.
+- **When I would change my mind:** when the restart policy is not enough,
+  so I need an alarm or another system to report that my process keeps
+  crashing instead of self-healing.

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01 · Requirements and baseline</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1b2430;
+    --muted: #5b6776;
+    --line: #dde2e8;
+    --accent: #2457c5;
+    --accent-soft: #e6edfb;
+    --good: #1a7f4b;
+    --good-soft: #e2f4ea;
+    --warn: #a15c00;
+    --warn-soft: #fdf0d9;
+    --bad: #b3261e;
+    --bad-soft: #fbe6e4;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161c;
+      --card: #1b212a;
+      --ink: #e8ecf1;
+      --muted: #9aa6b4;
+      --line: #2e3744;
+      --accent: #8fb1ff;
+      --accent-soft: #223256;
+      --good: #6fd29b;
+      --good-soft: #17382a;
+      --warn: #f0b45c;
+      --warn-soft: #3d2e12;
+      --bad: #ff8f86;
+      --bad-soft: #45211e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header.top {
+    padding: 32px 20px 12px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  header.top h1 { margin: 0 0 4px; font-size: 28px; }
+  header.top p { margin: 0; color: var(--muted); }
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .inner {
+    max-width: 980px; margin: 0 auto; padding: 8px 20px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--ink); text-decoration: none; font-size: 14px;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card);
+  }
+  nav a.try { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  nav a:hover { background: var(--accent-soft); }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 60px; }
+  section { margin-top: 28px; scroll-margin-top: 60px; }
+  h2 { font-size: 21px; margin: 0 0 4px; }
+  h2 .tag {
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px;
+  }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 6px 0; }
+  .lead { color: var(--muted); margin-bottom: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px;
+  }
+  .grid { display: grid; gap: 12px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .picture {
+    font-size: 14px; color: var(--muted);
+    border-left: 3px solid var(--accent); padding-left: 10px; margin-top: 10px;
+  }
+  .big { font-size: 26px; font-weight: 700; font-family: var(--mono); line-height: 1.2; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  .mono { font-family: var(--mono); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .num { font-family: var(--mono); white-space: nowrap; }
+  code { font-family: var(--mono); font-size: .92em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .pill.good { background: var(--good-soft); color: var(--good); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+  /* controls */
+  .controls { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 14px; }
+  .control label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .control label span { font-family: var(--mono); color: var(--accent); }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  button, select, input[type=number], input[type=text] {
+    font: inherit; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px;
+  }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  input[type=number] { width: 80px; }
+
+  .formula {
+    font-family: var(--mono); font-size: 14px; background: var(--bg);
+    border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 12px;
+    overflow-x: auto; white-space: nowrap;
+  }
+  .bar { height: 22px; border-radius: 6px; background: var(--good-soft); overflow: hidden; border: 1px solid var(--line); }
+  .bar > div { height: 100%; background: var(--good); width: 0; transition: width .15s; }
+  .bar.over > div { background: var(--bad); }
+  .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 14px; }
+  .box { border: 1.5px solid var(--ink); border-radius: 8px; padding: 6px 12px; background: var(--card); }
+  .box.dead { border-style: dashed; color: var(--bad); border-color: var(--bad); }
+  .arrow { color: var(--muted); }
+  .arrow.broken { color: var(--bad); font-weight: 700; }
+  svg text { fill: var(--muted); font: 12px system-ui, sans-serif; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .legend svg { vertical-align: -3px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .row-del { padding: 1px 8px; }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Lesson 01 · Requirements and baseline</h1>
+  <p>Everything from this lesson on one page. The three <b>Try it</b> panels simulate. The real numbers come from the lab.</p>
+</header>
+
+<nav><div class="inner">
+  <a href="#requirements">Requirements</a>
+  <a href="#slo">SLI · SLO · SLA</a>
+  <a class="try" href="#try-nines">Try: nines</a>
+  <a class="try" href="#try-latency">Try: two judgments</a>
+  <a href="#system">The system</a>
+  <a href="#measured">Measured</a>
+  <a href="#fails">How it fails</a>
+  <a class="try" href="#try-budget">Try: error budget</a>
+  <a href="#decision">My decision</a>
+  <a href="#patterns">Patterns</a>
+  <a href="#words">Words</a>
+</div></nav>
+
+<main>
+
+<!-- ───────────────────────── Requirements ───────────────────────── -->
+<section id="requirements">
+  <h2>1. Two kinds of requirements</h2>
+  <p class="lead">Functional requirements decide <b>what</b> we build. Non-functional requirements decide the <b>architecture</b>.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="label">Functional</div>
+      <h3>What the system does</h3>
+      <p>A feature or an action: “A user can …”. A test answers yes or no.</p>
+      <ul>
+        <li>A user can create a short version of a URL.</li>
+        <li>A user can open the short link, and our system redirects them.</li>
+      </ul>
+      <p class="note"><b>Out of scope:</b> updating a link, deleting a link.</p>
+      <div class="picture">The <b>menu</b> of a restaurant: what you can order.</div>
+    </div>
+    <div class="card">
+      <div class="label">Non-functional</div>
+      <h3>How well it does it</h3>
+      <p>Fast, available, durable. You measure it with a number.</p>
+      <ul>
+        <li><b>Latency:</b> the time between the request and its answer.</li>
+        <li><b>Availability:</b> good requests ÷ all requests.</li>
+        <li><b>Durability:</b> saved data is not lost later.</li>
+      </ul>
+      <div class="picture">The <b>service</b> of a restaurant: the food arrives in 15 minutes, and it is open every day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── SLI SLO SLA ───────────────────────── -->
+<section id="slo">
+  <h2>2. SLI, SLO and SLA</h2>
+  <p class="lead">Three names that start with “Service Level”. Only the last word changes.</p>
+  <div class="grid g3">
+    <div class="card">
+      <div class="label">SLI · Indicator</div>
+      <h3>What we measure</h3>
+      <p>A number. “The time of each redirect.”</p>
+      <div class="picture">The <b>clock</b> that counts the minutes of each pizza delivery.</div>
+    </div>
+    <div class="card">
+      <div class="label">SLO · Objective</div>
+      <h3>The target we want</h3>
+      <p>A limit, and how many requests must meet it.</p>
+      <div class="picture">“<b>95%</b> of pizzas arrive in less than <b>30 minutes</b>.”</div>
+    </div>
+    <div class="card">
+      <div class="label">SLA · Agreement</div>
+      <h3>The promise to the customer</h3>
+      <p>A contract with a consequence. We have no customers, so we do not use it.</p>
+      <div class="picture">“30 minutes, or the pizza is <b>free</b>.”</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>My SLOs for the shortener</h3>
+    <table>
+      <tr><th>Action</th><th>Quality</th><th>SLI: what we measure</th><th>SLO: my target</th></tr>
+      <tr><td>Create</td><td>Availability</td><td>good creates ÷ all creates</td><td class="num">99%</td></tr>
+      <tr><td>Create</td><td>Latency</td><td>time from request received to answer sent</td><td class="num">95% under 300 ms</td></tr>
+      <tr><td>Redirect</td><td>Availability</td><td>good redirects ÷ all redirects</td><td class="num">99%</td></tr>
+      <tr><td>Redirect</td><td>Latency</td><td>time from request received to <code>302</code> sent</td><td class="num">95% under 500 ms</td></tr>
+      <tr><td>Redirect</td><td>Durability</td><td>links still there ÷ links saved</td><td>Set in lesson 34</td></tr>
+    </table>
+    <p class="note">Our clock covers only our side. The destination page is another system, with its own time.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── Try: nines ───────────────────────── -->
+<section id="try-nines">
+  <h2>3. Availability in time <span class="tag">Try it</span></h2>
+  <p class="lead">A percentage hides what the user feels. Move the slider and read the downtime.</p>
+  <div class="card">
+    <div class="controls">
+      <div class="control" style="grid-column: 1 / -1">
+        <label for="nines">Availability target <span id="ninesOut"></span></label>
+        <input type="range" id="nines" min="1" max="5" step="0.01" value="2">
+      </div>
+    </div>
+    <div class="btns" id="ninesBtns">
+      <button data-n="1">90%</button>
+      <button data-n="2">99% · mine</button>
+      <button data-n="3">99.9%</button>
+      <button data-n="4">99.99%</button>
+      <button data-n="5">99.999%</button>
+    </div>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div><div class="label">Allowed downtime per day</div><div class="big" id="dDay"></div></div>
+      <div><div class="label">Per month (30 days)</div><div class="big" id="dMonth"></div></div>
+      <div><div class="label">Per year (365 days)</div><div class="big" id="dYear"></div></div>
+    </div>
+
+    <div class="formula" id="ninesFormula"></div>
+    <p style="margin-top:12px"><span class="pill" id="whoPill"></span> <span id="whoText"></span></p>
+    <p class="note">Each extra nine divides the allowed downtime by 10, and costs more to build.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── Try: latency ───────────────────────── -->
+<section id="try-latency">
+  <h2>4. Each request is judged two times <span class="tag">Try it</span></h2>
+  <p class="lead">100 simulated requests. Availability looks at the <b>status code</b>. Latency looks at the <b>clock</b>.</p>
+  <div class="card">
+    <div class="controls">
+      <div class="control">
+        <label for="limit">Latency limit <span id="limitOut"></span></label>
+        <input type="range" id="limit" min="50" max="2000" step="10" value="500">
+      </div>
+      <div class="control">
+        <label for="target">How many must be under the limit <span id="targetOut"></span></label>
+        <input type="range" id="target" min="50" max="100" step="1" value="95">
+      </div>
+      <div class="control">
+        <label for="typical">Typical latency of the system <span id="typicalOut"></span></label>
+        <input type="range" id="typical" min="10" max="600" step="5" value="150">
+      </div>
+      <div class="control">
+        <label for="slow">Share of slow requests <span id="slowOut"></span></label>
+        <input type="range" id="slow" min="0" max="30" step="1" value="6">
+      </div>
+      <div class="control">
+        <label for="errors">Share of failed requests (5xx) <span id="errorsOut"></span></label>
+        <input type="range" id="errors" min="0" max="10" step="1" value="1">
+      </div>
+    </div>
+
+    <svg id="dots" viewBox="0 0 1000 190" width="100%" role="img" aria-label="100 requests placed by their latency"></svg>
+    <div class="legend">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--good)"/></svg> correct and under the limit</span>
+      <span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" transform="rotate(45 7 7)" fill="var(--warn)"/></svg> correct but over the limit</span>
+      <span><svg width="14" height="14"><path d="M2 2 L12 12 M12 2 L2 12" stroke="var(--bad)" stroke-width="2.5"/></svg> failed (5xx)</span>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div>
+        <div class="label">Availability · look at the status code</div>
+        <div class="big" id="availNum"></div>
+        <p id="availText"></p>
+      </div>
+      <div>
+        <div class="label">Latency · look at the clock</div>
+        <div class="big" id="latNum"></div>
+        <p id="latText"></p>
+      </div>
+    </div>
+    <p class="note">The limit decides if <b>one</b> request is good. The percentage says <b>how many</b> must be good. These dots are invented: in our lab one redirect took 0.9 ms.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── System ───────────────────────── -->
+<section id="system">
+  <h2>5. The system we built</h2>
+  <p class="lead">The smallest system that meets the two functional requirements. Everything runs on one machine.</p>
+  <div class="card">
+    <div class="flow">
+      <span class="box">client</span><span class="arrow">──►</span>
+      <span class="box">Go API<br><small>POST /links → 201<br>GET /{code} → 302<br>GET /healthz → 200</small></span>
+      <span class="arrow">── pgx pool ──►</span>
+      <span class="box">Postgres 18<br><small>table: links<br>UNIQUE (code)</small></span>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div>
+        <h3>Create</h3>
+        <p>Valid URL → new random code → <code>INSERT</code>. If the code is taken, the API tries a new code, at most 5 times. The user never sees it.</p>
+      </div>
+      <div>
+        <h3>Redirect</h3>
+        <p>Has the form of a code? → <code>SELECT url WHERE code = $1</code> → <code>302</code> with <code>Location</code>. Unknown code → <code>404</code>.</p>
+      </div>
+    </div>
+    <table style="margin-top:8px">
+      <tr><th>Idea</th><th>What we saw</th></tr>
+      <tr><td><code>code</code> and <code>short_url</code></td><td><code>short_url</code> = base URL + <code>code</code>. Only the code is stored.</td></tr>
+      <tr><td><code>UNIQUE</code> is the last guard</td><td>The database refuses a second <code>abc1234</code>. The API does not check first.</td></tr>
+      <tr><td>IDs have gaps</td><td>The refused insert used <code>id</code> 2. Never count rows with an <code>id</code>.</td></tr>
+      <tr><td><code>bigint</code> for the <code>id</code></td><td>One database, and the <code>id</code> is never public. YAGNI: we change it when sharding needs it.</td></tr>
+      <tr><td><code>302</code>, not <code>301</code></td><td>A browser can remember a <code>301</code> and never ask us again. With <code>302</code> we see every click.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ───────────────────────── Measured ───────────────────────── -->
+<section id="measured">
+  <h2>6. What I measured</h2>
+  <p class="lead">Estimate first, measure after. One request at a time, no load, on my Mac with Docker.</p>
+  <div class="card">
+    <table>
+      <tr><th>What</th><th>My estimate</th><th>Measured</th><th>My SLO</th></tr>
+      <tr><td>One redirect, inside the server</td><td>—</td><td class="num">0.921 ms</td><td class="num">95% under 500 ms</td></tr>
+      <tr><td>The same redirect, seen by the client</td><td>—</td><td class="num">3.772 ms</td><td>—</td></tr>
+      <tr><td>One create, inside the server</td><td class="num">1 to 1.5 ms</td><td class="num">1.7 to 2.0 ms</td><td class="num">95% under 300 ms</td></tr>
+      <tr><td>First redirect after Postgres came back</td><td>—</td><td class="num">12 ms</td><td>—</td></tr>
+    </table>
+
+    <h3 style="margin-top:16px">The clock position changes the number</h3>
+    <svg viewBox="0 0 1000 86" width="100%" role="img" aria-label="Client time 3.772 ms, server time 0.921 ms">
+      <rect x="0" y="8" width="1000" height="26" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="10" y="26">seen by the client: 3.772 ms (TCP connection + Docker + our server)</text>
+      <rect x="378" y="46" width="244" height="26" rx="5" fill="var(--good-soft)" stroke="var(--good)"/>
+      <text x="386" y="64">our server: 0.921 ms</text>
+      <text x="640" y="64">← the only part our SLI counts</text>
+    </svg>
+    <ul>
+      <li>A write costs about 2 times a read: Postgres saves it to disk before it answers.</li>
+      <li>Opening a database connection costs about 11 ms. Using an open one costs less than 1 ms.</li>
+      <li>A local number shows the mechanism and the order of magnitude, not production.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────────────────────── How it fails ───────────────────────── -->
+<section id="fails">
+  <h2>7. How it fails</h2>
+  <p class="lead">The API depends on Postgres. We stopped each one on purpose.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Postgres stopped</h3>
+      <div class="flow">
+        <span class="box">client</span><span class="arrow">──►</span><span class="box">API</span>
+        <span class="arrow broken">──✗──►</span><span class="box dead">Postgres</span>
+      </div>
+      <p style="margin-top:10px">The client gets <code>500</code> after 61 ms. The log shows the reason. <code>/healthz</code> answers <code>503</code>.</p>
+      <p><span class="pill good">we can count it</span></p>
+      <div class="picture">The kitchen is closed, but the waiter comes and says “no food today”.</div>
+    </div>
+    <div class="card">
+      <h3>API stopped</h3>
+      <div class="flow">
+        <span class="box">client</span><span class="arrow broken">──✗──►</span><span class="box dead">API</span>
+        <span class="arrow">──►</span><span class="box">Postgres</span>
+      </div>
+      <p style="margin-top:10px">The client gets no answer. The request log shows <b>nothing</b>, so the API counts zero errors.</p>
+      <p><span class="pill bad">only visible from outside</span></p>
+      <div class="picture">No waiter. A closed shop counts no unhappy customers at the cash register.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <table>
+      <tr><th>Failure</th><th>My prediction</th><th>Measured downtime</th><th>Who fixes it</th></tr>
+      <tr><td>A restart that we ask for</td><td class="num">1 to 2 s</td><td class="num">about 0.2 s</td><td>Nobody: automatic</td></tr>
+      <tr><td>A crash, with no restart policy</td><td>It will not come back</td><td>Down until a person acts</td><td>A person</td></tr>
+      <tr><td>A crash, with <code>restart: unless-stopped</code></td><td class="num">0.5 s</td><td class="num">about 0.3 s</td><td>Docker</td></tr>
+      <tr><td>The machine dies</td><td>—</td><td>Not tested</td><td>A person</td></tr>
+    </table>
+    <div class="formula">downtime = time to notice + time to fix</div>
+    <p class="note">A system cannot report its own death. Something outside must watch it.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── Try: budget ───────────────────────── -->
+<section id="try-budget">
+  <h2>8. Spend the error budget <span class="tag">Try it</span></h2>
+  <p class="lead">The error budget is the failure that an SLO allows in one month. Add failures and watch it go.</p>
+  <div class="card">
+    <div class="controls">
+      <div class="control">
+        <label for="budgetSlo">My availability SLO</label>
+        <select id="budgetSlo">
+          <option value="0.99" selected>99% · mine</option>
+          <option value="0.999">99.9%</option>
+          <option value="0.9999">99.99%</option>
+        </select>
+      </div>
+      <div>
+        <div class="label">Budget per month</div>
+        <div class="big" id="budgetTotal"></div>
+      </div>
+      <div>
+        <div class="label">Used</div>
+        <div class="big" id="budgetUsed"></div>
+      </div>
+    </div>
+
+    <div class="bar" id="budgetBar"><div></div></div>
+    <p id="budgetVerdict" style="margin-top:8px"></p>
+
+    <table id="budgetRows" style="margin-top:8px">
+      <tr><th>Failure</th><th>Downtime of one</th><th>Times per month</th><th>Total</th><th>The budget fits</th><th></th></tr>
+    </table>
+
+    <p class="label" style="margin-top:14px">Add a failure</p>
+    <div class="btns" id="budgetPresets">
+      <button data-name="Restart that we ask for" data-s="0.2">Restart · 0.2 s</button>
+      <button data-name="Crash, with restart policy" data-s="0.3">Crash with policy · 0.3 s</button>
+      <button data-name="Postgres down for a while" data-s="600">Postgres down · 10 min</button>
+      <button data-name="Crash at 3 a.m., no policy" data-s="14400">Crash at 3 a.m., no policy · 4 h</button>
+      <button data-name="The machine dies" data-s="28800">Machine dies · 8 h</button>
+    </div>
+    <div class="btns" style="margin-top:8px; align-items:center">
+      <input type="text" id="customName" placeholder="my own failure" aria-label="Name of the failure">
+      <input type="number" id="customValue" min="0" step="any" value="5" aria-label="Downtime">
+      <select id="customUnit" aria-label="Unit">
+        <option value="0.001">ms</option>
+        <option value="1">s</option>
+        <option value="60" selected>min</option>
+        <option value="3600">h</option>
+      </select>
+      <button id="customAdd">Add</button>
+    </div>
+    <div class="formula" id="budgetFormula"></div>
+    <p class="note">The 4 h and 8 h values are examples, not measurements. The 0.2 s and 0.3 s values come from my lab.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── Decision ───────────────────────── -->
+<section id="decision">
+  <h2>9. My decision</h2>
+  <p class="lead">The question: the API process crashes at 3 a.m. What brings it back?</p>
+  <div class="card">
+    <table>
+      <tr><th>Option</th><th>Fixes</th><th>Does not fix</th><th>Cost</th></tr>
+      <tr><td>a. Nothing: a person restarts it</td><td>—</td><td>Everything waits for a person</td><td>Zero</td></tr>
+      <tr><td><b>b. Restart policy</b> <span class="pill good">chosen</span></td><td>A crash of the process</td><td>The machine dies; a crash loop</td><td>One line</td></tr>
+      <tr><td>c. Outside monitor that alerts a person</td><td>Nobody notices</td><td>It only tells; a person still fixes</td><td>Lesson 10</td></tr>
+      <tr><td>d. Second copy behind a load balancer</td><td>One copy dies, the other answers</td><td>Both share one Postgres</td><td>Lesson 05</td></tr>
+    </table>
+    <table style="margin-top:14px">
+      <tr><th style="width:210px">Line</th><th>What I wrote</th></tr>
+      <tr><td><b>Decision</b></td><td>I choose the restart policy option, because it's only one line and adds a lot of benefits, like automating the restarts and making my system up and running again.</td></tr>
+      <tr><td><b>Why</b></td><td>It's one line and it cuts the downtime from “until a person notices”, which could be hours, to 0.3 seconds, which is a huge impact.</td></tr>
+      <tr><td><b>What I rejected</b></td><td>The crash with no policy, because it means it's down until a person acts, and that is dangerous and could bring my SLO down. Another option would be a second copy behind a load balancer, but that's for a future lesson, so I'm skipping that here.</td></tr>
+      <tr><td><b>When I would change my mind</b></td><td>When the restart policy is not enough, so I need an alarm or another system to report that my process keeps crashing instead of self-healing.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ───────────────────────── Patterns ───────────────────────── -->
+<section id="patterns">
+  <h2>10. Patterns I trained</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Turn a percentage into time</h3><p>99% says little. “7.2 hours down per month” is something I can judge.</p></div>
+    <div class="card"><h3>Anchor and adjust</h3><p>Start from a number I know, list the differences, say a range, pick one number.</p></div>
+    <div class="card"><h3>Convert units first, divide after</h3><p>Then check the unit of the result: seconds ÷ seconds = a count.</p></div>
+    <div class="card"><h3>Measure only what you control</h3><p>Our clock stops when we send the <code>302</code>.</p></div>
+    <div class="card"><h3>Predict, then break it</h3><p>Say what the client will see before stopping a part.</p></div>
+    <div class="card"><h3>A system cannot report its own death</h3><p>Something outside must watch it.</p></div>
+    <div class="card"><h3>Writes cost more than reads</h3><p>A write must reach the disk before the answer.</p></div>
+    <div class="card"><h3>The cheapest fix first</h3><p>One line took a crash from hours to 0.3 seconds.</p></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── Words ───────────────────────── -->
+<section id="words">
+  <h2>11. Words of this lesson</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:210px">Term</th><th>What it is</th><th>Picture</th></tr>
+      <tr><td>functional requirement</td><td>Something the system must do.</td><td>The menu of a restaurant.</td></tr>
+      <tr><td>non-functional requirement</td><td>How well the system must do it, as a number.</td><td>The service of a restaurant.</td></tr>
+      <tr><td>latency</td><td>The time between a request and its answer.</td><td>Minutes from order to pizza.</td></tr>
+      <tr><td>availability</td><td>The part of the requests that get a correct answer.</td><td>A shop that is open when you arrive.</td></tr>
+      <tr><td>durability</td><td>Saved data is not lost later.</td><td>A bank that still has your money next year.</td></tr>
+      <tr><td>SLI</td><td>A number we measure about the service.</td><td>The delivery clock.</td></tr>
+      <tr><td>SLO</td><td>The target for an SLI: a limit, and how many must meet it.</td><td>“95% in less than 30 minutes.”</td></tr>
+      <tr><td>SLA</td><td>A promise to the customer, with a consequence.</td><td>“30 minutes, or it is free.”</td></tr>
+      <tr><td>nines</td><td>A short name for an availability target: 99.9% is “three nines”.</td><td>Each nine closes the shop ten times less.</td></tr>
+      <tr><td>error budget</td><td>The amount of failure that an SLO allows.</td><td>Pocket money for the month.</td></tr>
+      <tr><td>metric</td><td>A number about the system, recorded again and again.</td><td>The odometer of a car.</td></tr>
+      <tr><td>dependency</td><td>Another system that ours needs to do its work.</td><td>The kitchen of the restaurant.</td></tr>
+      <tr><td>order of magnitude</td><td>The rough size of a number, in steps of ×10.</td><td>Minutes, hours or days?</td></tr>
+      <tr><td>YAGNI</td><td>Do not build today for a problem you do not have yet.</td><td>No bus for children you do not have.</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>Lesson 01 of the system-design-lab. This page simulates; it does not measure.</footer>
+
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
+const sig = (n, digits = 3) => Number(n.toPrecision(digits)).toLocaleString("en-US", { maximumFractionDigits: 6 });
+
+// A duration in seconds, written in the unit a person would use.
+function fmtDuration(seconds) {
+  if (seconds === 0) return "0 s";
+  if (seconds < 0.001) return "< 1 ms";
+  if (seconds < 0.1) return sig(seconds * 1000) + " ms";
+  if (seconds < 60) return sig(seconds) + " s";
+  if (seconds < 3600) return sig(seconds / 60) + " min";
+  if (seconds < 172800) return sig(seconds / 3600) + " hours";
+  return sig(seconds / 86400) + " days";
+}
+
+const DAY = 86400;
+const MONTH = 30 * DAY;   // 43,200 minutes, the same month as in the lesson
+const YEAR = 365 * DAY;
+
+/* ───────── Panel: nines ───────── */
+
+function availabilityFromNines(n) {
+  return 1 - Math.pow(10, -n);
+}
+
+function fmtPercent(a) {
+  // Enough decimals to show every nine, and no zeros at the end.
+  return parseFloat((a * 100).toFixed(4)) + "%";
+}
+
+function renderNines() {
+  const n = parseFloat($("nines").value);
+  const a = availabilityFromNines(n);
+  const down = 1 - a;
+
+  $("ninesOut").textContent = fmtPercent(a);
+  $("dDay").textContent = fmtDuration(DAY * down);
+  $("dMonth").textContent = fmtDuration(MONTH * down);
+  $("dYear").textContent = fmtDuration(YEAR * down);
+
+  const minutes = (MONTH / 60) * down;
+  $("ninesFormula").textContent =
+    "allowed downtime = total time × (1 − availability) = 43,200 min × (1 − " +
+    parseFloat(a.toFixed(6)) + ") = " + sig(minutes, 4) + " min per month";
+
+  const pill = $("whoPill");
+  const text = $("whoText");
+  if (minutes > 60) {
+    pill.className = "pill good"; pill.textContent = "a person can fix it";
+    text.textContent = "There is time to wake up, find the problem and fix it.";
+  } else if (minutes > 5) {
+    pill.className = "pill warn"; pill.textContent = "a very fast person";
+    text.textContent = "A person must react very fast, with good alerts.";
+  } else {
+    pill.className = "pill bad"; pill.textContent = "only automation";
+    text.textContent = "No person is fast enough. The system must repair itself.";
+  }
+
+  for (const b of $("ninesBtns").children) {
+    b.classList.toggle("on", parseFloat(b.dataset.n) === n);
+  }
+}
+
+$("nines").addEventListener("input", renderNines);
+$("ninesBtns").addEventListener("click", (e) => {
+  if (e.target.dataset.n) { $("nines").value = e.target.dataset.n; renderNines(); }
+});
+
+/* ───────── Panel: two judgments ───────── */
+
+// A small random generator with a fixed seed: the 100 requests are the same
+// every time, so only the sliders change the picture.
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const REQUESTS = 100;
+const AXIS_MAX = 2000; // ms
+const rand = mulberry32(7);
+// Each request keeps its own position in the "slow" and "failed" order, so
+// moving a slider turns more requests slow or failed. It never reshuffles.
+const requests = Array.from({ length: REQUESTS }, () => ({
+  slowRank: 0, errorRank: 0, spread: rand(), y: rand(),
+}));
+const shuffled = (seed) => {
+  const rnd = mulberry32(seed);
+  return requests.map((_, i) => i).sort(() => rnd() - 0.5);
+};
+shuffled(11).forEach((idx, rank) => { requests[idx].slowRank = rank; });
+shuffled(23).forEach((idx, rank) => { requests[idx].errorRank = rank; });
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function el(name, attrs) {
+  const node = document.createElementNS(SVG_NS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+function renderLatency() {
+  const limit = parseInt($("limit").value, 10);
+  const target = parseInt($("target").value, 10);
+  const typical = parseInt($("typical").value, 10);
+  const slowShare = parseInt($("slow").value, 10);
+  const errorShare = parseInt($("errors").value, 10);
+
+  $("limitOut").textContent = fmtInt(limit) + " ms";
+  $("targetOut").textContent = target + "%";
+  $("typicalOut").textContent = fmtInt(typical) + " ms";
+  $("slowOut").textContent = slowShare + "%";
+  $("errorsOut").textContent = errorShare + "%";
+
+  const svg = $("dots");
+  svg.replaceChildren();
+
+  const top = 14, bottom = 150;
+  const x = (ms) => Math.min(ms, AXIS_MAX) / AXIS_MAX * 980 + 10;
+
+  // axis
+  svg.append(el("line", { x1: 10, y1: bottom + 6, x2: 990, y2: bottom + 6, stroke: "var(--line)", "stroke-width": 1.5 }));
+  for (let ms = 0; ms <= AXIS_MAX; ms += 250) {
+    svg.append(el("line", { x1: x(ms), y1: bottom + 6, x2: x(ms), y2: bottom + 11, stroke: "var(--line)" }));
+    const label = el("text", { x: x(ms), y: bottom + 26, "text-anchor": ms === 0 ? "start" : ms === AXIS_MAX ? "end" : "middle" });
+    label.textContent = ms === AXIS_MAX ? "2,000 ms or more" : fmtInt(ms) + " ms";
+    svg.append(label);
+  }
+
+  // the limit: everything on its left is "fast enough"
+  svg.append(el("rect", { x: 10, y: top - 8, width: x(limit) - 10, height: bottom - top + 14, fill: "var(--good-soft)", opacity: 0.6 }));
+  svg.append(el("line", { x1: x(limit), y1: top - 10, x2: x(limit), y2: bottom + 6, stroke: "var(--accent)", "stroke-width": 2.5 }));
+  const limitLabel = el("text", { x: x(limit) + (limit > 1600 ? -6 : 6), y: top, "text-anchor": limit > 1600 ? "end" : "start", style: "fill: var(--accent); font-weight: 700" });
+  limitLabel.textContent = "limit " + fmtInt(limit) + " ms";
+  svg.append(limitLabel);
+
+  let correct = 0, fast = 0;
+  for (const r of requests) {
+    const isSlow = r.slowRank < slowShare;
+    const isError = r.errorRank < errorShare;
+    // Normal requests are between 0.5× and 1.5× the typical latency.
+    // Slow requests are between 3× and 10×.
+    const ms = isSlow ? typical * (3 + 7 * r.spread) : typical * (0.5 + r.spread);
+    const underLimit = ms < limit;
+    if (!isError) correct++;
+    if (underLimit) fast++;
+
+    const cx = x(ms), cy = top + 12 + r.y * (bottom - top - 24);
+    if (isError) {
+      svg.append(el("path", { d: `M${cx - 5} ${cy - 5} L${cx + 5} ${cy + 5} M${cx + 5} ${cy - 5} L${cx - 5} ${cy + 5}`, stroke: "var(--bad)", "stroke-width": 2.5, "stroke-linecap": "round" }));
+    } else if (underLimit) {
+      svg.append(el("circle", { cx, cy, r: 5, fill: "var(--good)" }));
+    } else {
+      svg.append(el("rect", { x: cx - 5, y: cy - 5, width: 10, height: 10, transform: `rotate(45 ${cx} ${cy})`, fill: "var(--warn)" }));
+    }
+  }
+
+  const availMet = correct >= 99;
+  $("availNum").textContent = correct + " of 100 = " + correct + "%";
+  $("availText").innerHTML = "Target 99%: " +
+    (availMet ? '<span class="pill good">met</span>' : '<span class="pill bad">not met</span>') +
+    " A slow answer still counts as correct here.";
+
+  const latMet = fast >= target;
+  $("latNum").textContent = fast + " of 100 = " + fast + "%";
+  $("latText").innerHTML = "Target " + target + "% under " + fmtInt(limit) + " ms: " +
+    (latMet ? '<span class="pill good">met</span>' : '<span class="pill bad">not met</span>') +
+    " The clock does not care if the answer is correct.";
+}
+
+for (const id of ["limit", "target", "typical", "slow", "errors"]) {
+  $(id).addEventListener("input", renderLatency);
+}
+
+/* ───────── Panel: error budget ───────── */
+
+let failures = [
+  { name: "Restart that we ask for", seconds: 0.2, count: 30 },
+  { name: "Crash, with restart policy", seconds: 0.3, count: 4 },
+];
+
+function renderBudget() {
+  const slo = parseFloat($("budgetSlo").value);
+  const budget = MONTH * (1 - slo);
+  const used = failures.reduce((sum, f) => sum + f.seconds * f.count, 0);
+  const share = used / budget;
+
+  $("budgetTotal").textContent = fmtDuration(budget);
+  $("budgetUsed").textContent = fmtDuration(used);
+
+  const bar = $("budgetBar");
+  bar.classList.toggle("over", share > 1);
+  bar.firstElementChild.style.width = Math.min(share, 1) * 100 + "%";
+
+  const percent = share < 0.0001 && share > 0 ? "less than 0.01" : sig(share * 100);
+  $("budgetVerdict").innerHTML = share > 1
+    ? '<span class="pill bad">SLO broken</span> I used ' + percent + "% of the budget: " + fmtDuration(used - budget) + " too much."
+    : '<span class="pill good">SLO met</span> I used ' + percent + "% of the budget. Left: " + fmtDuration(budget - used) + ".";
+
+  const table = $("budgetRows");
+  while (table.rows.length > 1) table.deleteRow(1);
+  failures.forEach((f, i) => {
+    const row = table.insertRow();
+    row.insertCell().textContent = f.name;
+    const one = row.insertCell(); one.className = "num"; one.textContent = fmtDuration(f.seconds);
+
+    const countCell = row.insertCell();
+    const input = document.createElement("input");
+    input.type = "number"; input.min = "0"; input.step = "1"; input.value = f.count;
+    input.setAttribute("aria-label", "Times per month for " + f.name);
+    // "change", not "input": the table is built again on every render, and
+    // that would take the cursor out of the field while typing.
+    input.addEventListener("change", () => { f.count = Math.max(0, parseInt(input.value, 10) || 0); renderBudget(); });
+    countCell.append(input);
+
+    const total = row.insertCell(); total.className = "num"; total.textContent = fmtDuration(f.seconds * f.count);
+    const fits = row.insertCell(); fits.className = "num";
+    fits.textContent = f.seconds > 0 ? fmtInt(Math.floor(budget / f.seconds + 1e-9)) + " of these" : "—";
+
+    const del = document.createElement("button");
+    del.textContent = "✕"; del.className = "row-del"; del.title = "Remove";
+    del.setAttribute("aria-label", "Remove " + f.name);
+    del.addEventListener("click", () => { failures.splice(i, 1); renderBudget(); });
+    row.insertCell().append(del);
+  });
+  if (failures.length === 0) {
+    const cell = table.insertRow().insertCell();
+    cell.colSpan = 6; cell.textContent = "No failures this month. Add one below.";
+  }
+
+  $("budgetFormula").textContent =
+    "budget = 43,200 min × (1 − " + slo + ") = " + sig((MONTH / 60) * (1 - slo), 4) + " min = " +
+    fmtInt(budget) + " s      how many fit = budget ÷ downtime of one";
+}
+
+function addFailure(name, seconds) {
+  failures.push({ name, seconds, count: 1 });
+  renderBudget();
+}
+
+$("budgetSlo").addEventListener("change", renderBudget);
+$("budgetPresets").addEventListener("click", (e) => {
+  if (e.target.dataset.s) addFailure(e.target.dataset.name, parseFloat(e.target.dataset.s));
+});
+$("customAdd").addEventListener("click", () => {
+  const value = parseFloat($("customValue").value);
+  if (!(value > 0)) return;
+  const name = $("customName").value.trim() || "My own failure";
+  addFailure(name, value * parseFloat($("customUnit").value));
+});
+
+renderNines();
+renderLatency();
+renderBudget();
+</script>
+</body>
+</html>

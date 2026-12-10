@@ -10,6 +10,11 @@ name: shortener-01
 services:
   api:
     build: ./app
+    # If the process dies, Docker starts it again. Without this line a crash
+    # at night lasts until a person notices. It does not help when the whole
+    # machine dies, and it does not restart a container that we stopped on
+    # purpose.
+    restart: unless-stopped
     environment:
       # "postgres" is the service name below. Inside the Compose network it
       # works as a host name.
@@ -30,6 +35,7 @@ services:
     # database. 18 and not 19: version 19.0 was three weeks old when we
     # wrote this.
     image: postgres:18
+    restart: unless-stopped
     environment:
       # Local example credentials. Never use these outside this lab.
       POSTGRES_USER: shortener

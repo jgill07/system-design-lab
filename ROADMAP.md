@@ -11,11 +11,11 @@ and measure                                       scale                        d
 
 ## Resume point
 
-- **Lesson:** 01 · Requirements and baseline
-- **Session:** 4 (not started). Sessions 1, 2 and 3 are done.
-- **Next step:** session 4, design: one design question about the
-  baseline, and I write the "My decision" section (four lines). Then the
-  lesson can be closed
+- **Lesson:** 02 · Latency and percentiles
+- **Session:** 1 (not started)
+- **Next step:** start lesson 02: copy the lesson 01 folder to
+  `lessons/02-latency-and-percentiles/` and build there. Lesson 01 is
+  finished and must not change
 
 ## How to read the tables
 
@@ -31,7 +31,7 @@ starts.
 
 | # | Lesson | Concepts | Lab | Where | Status |
 |---|---|---|---|---|---|
-| 01 | [Requirements and baseline](lessons/01-requirements-and-baseline/README.md) | Functional and non-functional requirements, SLI/SLO/SLA | Write the requirements of the shortener; start the minimal version (API + Postgres) | S | 🟡 |
+| 01 | [Requirements and baseline](lessons/01-requirements-and-baseline/README.md) | Functional and non-functional requirements, SLI/SLO/SLA | Write the requirements of the shortener; start the minimal version (API + Postgres) | S | ✅ |
 | 02 | Latency and percentiles | Latency, throughput, p50/p95/p99, saturation | First test with k6: average against p99, and the point where it saturates | S | ⬜ |
 | 03 | Back-of-the-envelope | QPS, storage, bandwidth, latency numbers | Estimate the size of 100M URLs; load 1M and measure | S | ⬜ |
 
@@ -129,3 +129,5 @@ later.
 | 2026-12-10 | 01 | Session 1: functional requirements and the SLOs for create and redirect are written |
 | 2026-12-10 | 01 | Session 2: the baseline runs (Go API + Postgres). Redirect 0.9 ms and create about 2 ms inside the server |
 | 2026-12-10 | 01 | Session 3: stopped Postgres and the API. A restart costs 0.2 s; the real danger is a failure nobody notices |
+| 2026-12-10 | 01 | Session 4: a crash with no restart policy stays down; with the policy it is back in 0.3 s. "My decision" is written |
+| 2026-12-10 | 01 | Lesson finished and confirmed by me. `explore.html` added with the whole lesson |
