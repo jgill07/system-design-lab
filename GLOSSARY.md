@@ -91,6 +91,15 @@ Alphabetical order. Each entry has three lines:
   3 hours and 10 minutes?".
 - **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
 
+### percentile
+
+- **What it is:** a position in a list of values sorted from small to
+  large. p99 of latency = the latency that 99% of the requests do not
+  pass. The result has a unit (ms), not %.
+- **Picture:** sort all the pizza deliveries of a day by minutes. p90 is
+  the delivery that only 1 of 10 customers waited longer than.
+- **Lesson:** [02 · Latency and percentiles](lessons/02-latency-and-percentiles/README.md)
+
 ### SLA (Service Level Agreement)
 
 - **What it is:** a promise to the customer, with a consequence if we break
@@ -110,6 +119,14 @@ Alphabetical order. Each entry has three lines:
   internal goal of the team, stricter than the SLA.
 - **Picture:** "95% of pizzas arrive in less than 30 minutes".
 - **Lesson:** [01 · Requirements and baseline](lessons/01-requirements-and-baseline/README.md)
+
+### tail latency
+
+- **What it is:** the latency of the slowest requests, at the end of the
+  sorted list. We read it with high percentiles: p99, p99.9.
+- **Picture:** the few pizzas of the day that arrived very late. Most
+  customers never see them, but those customers remember.
+- **Lesson:** [02 · Latency and percentiles](lessons/02-latency-and-percentiles/README.md)
 
 ### YAGNI (You Aren't Gonna Need It)
 

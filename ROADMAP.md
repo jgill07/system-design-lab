@@ -12,10 +12,11 @@ and measure                                       scale                        d
 ## Resume point
 
 - **Lesson:** 02 · Latency and percentiles
-- **Session:** 1 (not started)
-- **Next step:** start lesson 02: copy the lesson 01 folder to
-  `lessons/02-latency-and-percentiles/` and build there. Lesson 01 is
-  finished and must not change
+- **Session:** 1 (Concept), second part
+- **Next step:** percentiles are done and written in the README (how to
+  calculate them, the average against p50/p90/p99, the tail at scale),
+  and I explained them in my own words. Still open in session 1:
+  throughput and saturation. Then session 2: the first k6 test
 
 ## How to read the tables
 
@@ -32,7 +33,7 @@ starts.
 | # | Lesson | Concepts | Lab | Where | Status |
 |---|---|---|---|---|---|
 | 01 | [Requirements and baseline](lessons/01-requirements-and-baseline/README.md) | Functional and non-functional requirements, SLI/SLO/SLA | Write the requirements of the shortener; start the minimal version (API + Postgres) | S | ✅ |
-| 02 | Latency and percentiles | Latency, throughput, p50/p95/p99, saturation | First test with k6: average against p99, and the point where it saturates | S | ⬜ |
+| 02 | [Latency and percentiles](lessons/02-latency-and-percentiles/README.md) | Latency, throughput, p50/p95/p99, saturation | First test with k6: average against p99, and the point where it saturates | S | 🟡 |
 | 03 | Back-of-the-envelope | QPS, storage, bandwidth, latency numbers | Estimate the size of 100M URLs; load 1M and measure | S | ⬜ |
 
 ## Phase 1 · Fundamentals
